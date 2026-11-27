@@ -1,10 +1,10 @@
 # LitheLLM
 
-LitheLLM 是一个轻量、灵活且高效的大语言模型（LLM）分布式训练框架。本项目支持从预训练（Pretraining）、指令微调（SFT）到强化学习对齐（GRPO）的完整训练链路。同时支持 NVIDIA GPU 生态和华为 NPU（Ascend）环境。
+LitheLLM 是一个轻量、灵活且高效的大语言模型（LLM）分布式训练框架。本项目支持从预训练（Pretraining）、指令微调（SFT）、强化学习对齐（GRPO）到知识蒸馏（Knowledge Distillation）的完整训练链路。同时支持 NVIDIA GPU 生态和华为 NPU（Ascend）环境。
 
 ## ✨ 核心特性
 
-* **全链路训练支持**：涵盖 Pretrain、Full SFT、GRPO (Group Relative Policy Optimization) 等主流训练范式。
+* **全链路训练支持**：涵盖 Pretrain、Full SFT、GRPO (Group Relative Policy Optimization) 、KD（Knowledge Distillation）等主流训练范式。
 * **支持分布式训练**：内置 FSDP (Fully Sharded Data Parallel) 和 DDP，支持全参数分片、梯度分片以及 CPU Offload。
 * **异构算力适配**：兼容 NVIDIA CUDA (支持 FlashAttention-2) 和 华为 NPU (Ascend) 生态，底层自动切换 `torch.cuda.amp` 与 `torch.npu.amp`。
 * **支持断点续训**：提供 `xxx_resume.pth` 状态保存机制，自动保存 Scaler、Scheduler 状态及 Epoch/Step 进度，可从中断处精准恢复。
