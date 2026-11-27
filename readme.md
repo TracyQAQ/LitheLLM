@@ -26,6 +26,7 @@ LitheLLM/
 │   ├── train_pretrain.py            # 预训练启动脚本
 │   ├── train_full_sft.py            # 全量指令微调启动脚本
 │   ├── train_grpo.py                # GRPO 强化学习启动脚本
+│   ├── train_distill.py             # 知识蒸馏训练启动脚本
 │   └── trainer_utils.py             # 训练工具类 (日志、LR 调度、环境初始化等)
 ├── merge_weights.py                 # 将训练后的 pth 权重与官方权重合并的脚本
 ├── infer/                           # 推理
@@ -197,6 +198,40 @@ class MathTaskReward(BaseRewardFunction):
         return rewards
 ```
 在启动 `train_grpo.py` 时传入类名 `--reward_func_type MathTaskReward` 即可。
+
+
+### 4. 知识蒸馏 (Knowledge Distillation)
+
+数据集格式与SFT相同。可通过参数指定学生模型和教师模型。
+
+```bash
+torchrun --nproc_per_node=8 train_distill.py \
+    --model_name_or_path /path/to/model \
+    --from_weight pretrain \
+    --from_resume 1 \
+    --teacher_model_name_or_path /path/to/teacher/model \
+    --data_path ../dataset/full_sft.jsonl \
+    --save_dir ../out \
+    --save_weight distill \
+    --alpha 0.5 \
+    --temperature 1.5 \
+    --kd_divergence js \
+    --kd_on_all_tokens 0 \
+    --epochs 5 \
+    --batch_size 1 \
+    --learning_rate 1e-5 \
+    --warmup_steps 5 \
+    --accumulation_steps 5 \
+    --max_seq_len 2048 \
+    --dtype bfloat16 \
+    --log_interval 10 \
+    --save_interval 100 \
+    --use_fsdp 1 \
+    --fsdp_sharding_strategy full \
+    --fsdp_cpu_offload \
+    --fsdp_backward_prefetch backward_post \
+    --system_prompt_file /path/to/prompt_file
+```
 
 ## 💾 权重合并与导出
 
