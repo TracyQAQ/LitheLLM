@@ -207,7 +207,6 @@ class MathTaskReward(BaseRewardFunction):
 ```bash
 torchrun --nproc_per_node=8 train_distill.py \
     --model_name_or_path /path/to/model \
-    --from_weight pretrain \
     --from_resume 1 \
     --teacher_model_name_or_path /path/to/teacher/model \
     --data_path ../dataset/full_sft.jsonl \
